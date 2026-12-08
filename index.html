@@ -1,4 +1,18 @@
 <!DOCTYPE html>
+<!--
+  星空主页 - AI 对话版
+  在原版（星空背景 / 旋转导航 / 毛玻璃侧边栏 / 画廊 / 播放器）基础上新增了 AI 对话区。
+
+  怎么用：
+  1. 双击本文件在浏览器打开，点右侧的 ✨ 展开侧边栏，即可看到 "AI 助手" 面板。
+  2. 点面板右上角 "设置"，二选一：
+     代理模式（推荐，公开部署用）：填 https://你的worker名.workers.dev/api/chat
+     直连模式（仅本机试玩）：填接口地址 + 你的 API Key，Key 只存在本机浏览器
+  3. 填好后保存，输入问题回车即可，回复逐字打出。
+
+  配套文件：CloudflareWorker_AI代理.js（代理模式的服务端，Key 放它的环境变量里）。
+  注意：公开上线一定用代理模式，绝不要把 Key 直接写进本文件。
+-->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -511,6 +525,88 @@ body.fullscreen-exit .video-overlay { z-index: 9999; }
   .g-col img, .v-col video { break-inside: avoid; width: 100%; }
   .g-col::-webkit-scrollbar, .v-col::-webkit-scrollbar { display: none; }
 }
+
+/* ==================== AI 对话区（新增） ==================== */
+.content {
+  max-height: 86vh; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.content::-webkit-scrollbar { width: 4px; }
+.content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 4px; }
+
+.ai-panel { margin-top: 20px; text-align: left; display: flex; flex-direction: column; gap: 9px; }
+.ai-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ai-title { font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,0.72); }
+.ai-head-btns { display: flex; gap: 6px; }
+.ai-mini-btn {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; font-size: 11px; line-height: 1; padding: 5px 10px; border-radius: 8px;
+  cursor: pointer; transition: background 0.2s, border-color 0.2s; font-family: inherit;
+}
+.ai-mini-btn:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); }
+
+.ai-messages {
+  height: 250px; overflow-y: auto; padding: 10px;
+  border-radius: 12px; background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; flex-direction: column; gap: 8px;
+  scroll-behavior: smooth; overscroll-behavior: contain;
+}
+.ai-messages::-webkit-scrollbar { width: 4px; }
+.ai-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+.ai-empty { margin: auto; text-align: center; font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.4); }
+.ai-msg {
+  max-width: 88%; padding: 8px 12px; border-radius: 12px;
+  font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;
+  animation: aiFadeIn 0.25s ease;
+}
+@keyframes aiFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ai-msg.user { align-self: flex-end; background: rgba(120,170,255,0.3); border: 1px solid rgba(150,190,255,0.35); }
+.ai-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.14); }
+.ai-msg.err { align-self: flex-start; background: rgba(255,105,105,0.18); border: 1px solid rgba(255,120,120,0.35); color: #ffd8d8; }
+.ai-msg .ai-caret { display: inline-block; width: 6px; color: rgba(255,255,255,0.8); animation: aiCaret 0.9s steps(1) infinite; }
+@keyframes aiCaret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+.ai-input-row { display: flex; gap: 8px; align-items: flex-end; }
+#ai-input {
+  flex: 1; min-height: 38px; max-height: 96px; resize: none;
+  padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; outline: none; font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+#ai-input:focus { border-color: rgba(160,200,255,0.55); background: rgba(255,255,255,0.14); }
+#ai-input::placeholder { color: rgba(255,255,255,0.42); }
+#ai-send {
+  padding: 9px 16px; border-radius: 10px; font-size: 13px; white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.18);
+  color: #fff; cursor: pointer; transition: background 0.2s, opacity 0.2s; font-family: inherit;
+}
+#ai-send:hover { background: rgba(255,255,255,0.28); }
+#ai-send:disabled { opacity: 0.45; cursor: default; }
+
+.ai-settings {
+  display: flex; flex-direction: column; gap: 7px; padding: 11px;
+  border-radius: 10px; background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.ai-settings[hidden] { display: none; }
+.ai-settings label { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
+.ai-settings input, .ai-settings select {
+  width: 100%; padding: 6px 8px; border-radius: 7px; font-size: 12px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; outline: none; font-family: inherit;
+}
+.ai-settings input:focus, .ai-settings select:focus { border-color: rgba(160,200,255,0.55); }
+.ai-settings select option { color: #111; background: #fff; }
+.ai-hint { font-size: 10px; line-height: 1.6; color: rgba(255,255,255,0.45); }
+
+@media (max-width: 640px) {
+  .content { max-height: 82vh; }
+  .ai-messages { height: 200px; }
+  .ai-msg { font-size: 12.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -579,6 +675,44 @@ body.fullscreen-exit .video-overlay { z-index: 9999; }
 <div class="content" id="content">
   <h1 id="typewriter-title"></h1><span class="typewriter-cursor" id="typewriter-cursor"></span>
   <p></p>
+
+  <!-- ==================== AI 对话区（新增） ==================== -->
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-head">
+      <span class="ai-title">AI 助手</span>
+      <div class="ai-head-btns">
+        <button class="ai-mini-btn" id="ai-settings-toggle" type="button">设置</button>
+        <button class="ai-mini-btn" id="ai-clear" type="button">清空</button>
+      </div>
+    </div>
+
+    <div class="ai-settings" id="ai-settings" hidden>
+      <label for="ai-mode">连接方式</label>
+      <select id="ai-mode">
+        <option value="proxy">代理模式（推荐，Key 存在服务器）</option>
+        <option value="direct">直连模式（仅本机调试）</option>
+      </select>
+      <label for="ai-proxy">代理地址（代理模式必填）</label>
+      <input id="ai-proxy" type="text" placeholder="https://你的worker名.workers.dev/api/chat" autocomplete="off">
+      <label for="ai-direct">接口地址（直连模式）</label>
+      <input id="ai-direct" type="text" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+      <label for="ai-key">API Key（直连模式必填）</label>
+      <input id="ai-key" type="password" placeholder="sk-..." autocomplete="off">
+      <label for="ai-model">模型名称</label>
+      <input id="ai-model" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+      <button class="ai-mini-btn" id="ai-save" type="button" style="align-self:flex-start;margin-top:2px;">保存设置</button>
+      <div class="ai-hint">设置只保存在本机浏览器，不会上传。公开部署请用代理模式，切勿把 Key 写进网页源码。</div>
+    </div>
+
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-empty" id="ai-empty">问我点什么吧<br>例如：帮我写一句适合发朋友圈的晚安文案</div>
+    </div>
+
+    <div class="ai-input-row">
+      <textarea id="ai-input" rows="1" placeholder="输入消息，Enter 发送 / Shift+Enter 换行"></textarea>
+      <button id="ai-send" type="button">发送</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============ 照片栏（已删除5个视频，只保留图片） ============ -->
@@ -709,6 +843,22 @@ body.fullscreen-exit .video-overlay { z-index: 9999; }
 <!-- 视频音频（用于暂停/播放控制） -->
 <audio id="video-audio-bg" preload="auto"></audio>
 
+<script>
+// ============ 开屏动画（独立兜底：即使下方主脚本有报错，开屏也一定会消失）============
+(function () {
+  var splash = document.getElementById('splash-screen');
+  if (!splash) return;
+  var done = false;
+  function removeSplash() {
+    if (done) return;
+    done = true;
+    splash.style.opacity = '0';
+    setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 800);
+  }
+  splash.addEventListener('click', removeSplash);
+  setTimeout(removeSplash, 2500);
+})();
+</script>
 <script>
 // ============ 全局状态 ============
 var isVideoPlaying = false;
@@ -902,7 +1052,7 @@ var rotatingNav = document.getElementById('rotating-nav');
       return '<div class="song-item ' + activeClass + '" data-index="' + idx + '">' +
         '<div><div class="song-item-title">' + song.title + '</div>' +
         '<div class="song-item-artist">' + song.artist + '</div></div>' +
-        '<span>' + (idx === currentIndex ? '' : '') + '</span></div>';
+        '<span>' + (idx === currentIndex ? '🎵' : '') + '</span></div>';
     }).join('');
     document.querySelectorAll('.song-item').forEach(function(item) {
       item.addEventListener('click', function() {
@@ -923,7 +1073,7 @@ var rotatingNav = document.getElementById('rotating-nav');
     songTitle.textContent = track.title;
     artistName.textContent = track.artist;
     coverImage.src = track.cover;
-    lyricsDisplay.textContent = track.lyrics || "";
+    lyricsDisplay.textContent = track.lyrics || "🎶";
     audio.src = track.src;
     audio.load();
     progressFill.style.width = '0%';
@@ -1663,6 +1813,334 @@ document.addEventListener('fullscreenchange', function() {
   applyTimeTheme();
   setInterval(applyTimeTheme, 60000);
 })();
+
+// ==================== AI 对话（新增） ====================
+(function () {
+  'use strict';
+
+  var DEFAULTS = {
+    mode: 'proxy',
+    proxyUrl: 'https://hj.kongzang.top/api/chat',
+    directUrl: '',
+    apiKey: '',
+    model: 'qwen3.7-plus',
+    system: '你是星空主页里的 AI 助手，回答简洁、自然、有温度，默认使用中文。',
+    temperature: 0.7,
+    maxTokens: 1024,
+    historyLimit: 12
+  };
+  var STORE_KEY = 'star_home_ai_config';
+
+  var el = {
+    panel: document.getElementById('ai-panel'),
+    list: document.getElementById('ai-messages'),
+    empty: document.getElementById('ai-empty'),
+    input: document.getElementById('ai-input'),
+    send: document.getElementById('ai-send'),
+    clear: document.getElementById('ai-clear'),
+    toggle: document.getElementById('ai-settings-toggle'),
+    box: document.getElementById('ai-settings'),
+    mode: document.getElementById('ai-mode'),
+    proxy: document.getElementById('ai-proxy'),
+    direct: document.getElementById('ai-direct'),
+    key: document.getElementById('ai-key'),
+    model: document.getElementById('ai-model'),
+    save: document.getElementById('ai-save'),
+    content: document.getElementById('content')
+  };
+  if (!el.panel || !el.list) return;
+
+  var cfg = loadCfg();
+  var history = [];
+  var controller = null;
+  var busy = false;
+  var bubble = null;
+  var buffer = '';
+  var timer = null;
+
+  function loadCfg() {
+    var c = {};
+    var k;
+    for (k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) c[k] = DEFAULTS[k]; }
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        for (k in c) {
+          if (Object.prototype.hasOwnProperty.call(saved, k) && saved[k] !== null && saved[k] !== '') c[k] = saved[k];
+        }
+      }
+    } catch (e) {}
+    return c;
+  }
+
+  function saveCfg() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function fillForm() {
+    el.mode.value = cfg.mode;
+    el.proxy.value = cfg.proxyUrl || '';
+    el.direct.value = cfg.directUrl || '';
+    el.key.value = cfg.apiKey || '';
+    el.model.value = cfg.model || '';
+  }
+
+  function endpoint() {
+    if (cfg.mode === 'proxy') return (cfg.proxyUrl || '').trim();
+    return (cfg.directUrl || '').trim();
+  }
+
+  function scrollBottom() {
+    el.list.scrollTop = el.list.scrollHeight;
+  }
+
+  function addMsg(role, text) {
+    if (el.empty && el.empty.parentNode) el.empty.parentNode.removeChild(el.empty);
+    el.empty = null;
+    var d = document.createElement('div');
+    d.className = 'ai-msg ' + role;
+    d.textContent = text || '';
+    el.list.appendChild(d);
+    scrollBottom();
+    return d;
+  }
+
+  function setBusy(v) {
+    busy = v;
+    el.send.textContent = v ? '停止' : '发送';
+    el.send.disabled = false;
+  }
+
+  // 打字机渲染：缓冲区逐字吐出
+  function startTyping() {
+    if (timer) return;
+    timer = setInterval(function () {
+      if (!bubble) { stopTyping(); return; }
+      if (!buffer.length) {
+        if (!busy) stopTyping();
+        return;
+      }
+      var step = buffer.length > 60 ? 4 : (buffer.length > 20 ? 2 : 1);
+      var chunk = buffer.slice(0, step);
+      buffer = buffer.slice(step);
+      bubble.textContent += chunk;
+      scrollBottom();
+    }, 16);
+  }
+
+  function stopTyping() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function pushDelta(text) {
+    buffer += text;
+    startTyping();
+  }
+
+  function flushAndFinish() {
+    var wait = setInterval(function () {
+      if (!buffer.length) {
+        clearInterval(wait);
+        stopTyping();
+        if (bubble && bubble.textContent) {
+          history.push({ role: 'assistant', content: bubble.textContent });
+        }
+        bubble = null;
+        setBusy(false);
+      }
+    }, 30);
+  }
+
+  function buildMessages() {
+    var msgs = [];
+    if (cfg.system) msgs.push({ role: 'system', content: cfg.system });
+    var recent = history.slice(-cfg.historyLimit);
+    for (var i = 0; i < recent.length; i++) msgs.push(recent[i]);
+    return msgs;
+  }
+
+  function fail(msg) {
+    stopTyping();
+    buffer = '';
+    if (bubble && !bubble.textContent && bubble.parentNode) {
+      bubble.parentNode.removeChild(bubble);
+    }
+    bubble = null;
+    setBusy(false);
+    addMsg('err', msg);
+  }
+
+  function send() {
+    if (busy) {
+      if (controller) { try { controller.abort(); } catch (e) {} }
+      fail('已停止生成。');
+      return;
+    }
+
+    var text = (el.input.value || '').trim();
+    if (!text) return;
+
+    var url = endpoint();
+    if (!url) {
+      el.box.hidden = false;
+      addMsg('err', '还没有填写接口地址。点右上角“设置”，填入代理地址或直连接口地址后再发送。');
+      return;
+    }
+    if (cfg.mode === 'direct' && !cfg.apiKey) {
+      el.box.hidden = false;
+      addMsg('err', '直连模式需要 API Key。请点右上角“设置”填写，或改用代理模式。');
+      return;
+    }
+
+    addMsg('user', text);
+    history.push({ role: 'user', content: text });
+    el.input.value = '';
+    el.input.style.height = 'auto';
+
+    bubble = addMsg('bot', '');
+    buffer = '';
+    setBusy(true);
+
+    var headers = { 'Content-Type': 'application/json' };
+    if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+
+    var payload = {
+      model: cfg.model,
+      messages: buildMessages(),
+      temperature: cfg.temperature,
+      max_tokens: cfg.maxTokens,
+      stream: true
+    };
+
+    controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var opts = { method: 'POST', headers: headers, body: JSON.stringify(payload) };
+    if (controller) opts.signal = controller.signal;
+
+    fetch(url, opts).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (t) {
+          var detail = '';
+          try { detail = JSON.parse(t).error || ''; } catch (e) { detail = String(t).slice(0, 200); }
+          if (typeof detail === 'object' && detail && detail.message) detail = detail.message;
+          throw new Error('HTTP ' + res.status + (detail ? ' - ' + detail : ''));
+        });
+      }
+      var ct = res.headers.get('content-type') || '';
+      if (ct.indexOf('text/event-stream') === -1 || !res.body) {
+        return res.json().then(function (data) {
+          var c = data && data.choices && data.choices[0];
+          var out = c ? ((c.message && c.message.content) || (c.delta && c.delta.content) || '') : '';
+          if (!out) throw new Error('返回内容为空');
+          pushDelta(out);
+          flushAndFinish();
+        });
+      }
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder('utf-8');
+      var buf = '';
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) { flushAndFinish(); return; }
+          buf += decoder.decode(r.value, { stream: true });
+          var parts = buf.split('\n\n');
+          buf = parts.pop();
+          for (var i = 0; i < parts.length; i++) {
+            var lines = parts[i].split('\n');
+            for (var j = 0; j < lines.length; j++) {
+              var line = lines[j].trim();
+              if (line.indexOf('data:') !== 0) continue;
+              var data = line.slice(5).trim();
+              if (!data || data === '[DONE]') continue;
+              try {
+                var obj = JSON.parse(data);
+                var ch = obj.choices && obj.choices[0];
+                var piece = ch && ch.delta && ch.delta.content;
+                if (piece) pushDelta(piece);
+              } catch (e) {}
+            }
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (err) {
+      var msg = String(err && err.message ? err.message : err);
+      if (msg.indexOf('aborted') > -1 || msg.indexOf('AbortError') > -1) { fail('已停止生成。'); return; }
+      if (msg.indexOf('401') > -1 || msg.indexOf('403') > -1) { fail('鉴权失败（' + msg + '）。请检查 Key 是否正确、是否有该模型权限。'); return; }
+      if (msg.indexOf('429') > -1) { fail('请求太频繁或额度不足（' + msg + '）。稍后再试。'); return; }
+      if (msg.indexOf('Failed to fetch') > -1 || msg.indexOf('NetworkError') > -1) { fail('网络请求失败。请检查地址是否正确、代理是否已部署、是否被 CORS 拦截。'); return; }
+      fail('请求出错：' + msg);
+    });
+  }
+
+  el.send.addEventListener('click', send);
+
+  el.input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      send();
+    }
+  });
+
+  el.input.addEventListener('input', function () {
+    el.input.style.height = 'auto';
+    el.input.style.height = Math.min(el.input.scrollHeight, 96) + 'px';
+  });
+
+  el.clear.addEventListener('click', function () {
+    history = [];
+    stopTyping();
+    buffer = '';
+    bubble = null;
+    el.list.innerHTML = '';
+    var d = document.createElement('div');
+    d.className = 'ai-empty';
+    d.id = 'ai-empty';
+    d.innerHTML = '问我点什么吧<br>例如：帮我写一句适合发朋友圈的晚安文案';
+    el.list.appendChild(d);
+    el.empty = d;
+  });
+
+  el.toggle.addEventListener('click', function () {
+    el.box.hidden = !el.box.hidden;
+    if (!el.box.hidden) fillForm();
+  });
+
+  el.save.addEventListener('click', function () {
+    cfg.mode = el.mode.value;
+    cfg.proxyUrl = el.proxy.value.trim();
+    cfg.directUrl = el.direct.value.trim() || DEFAULTS.directUrl;
+    cfg.apiKey = el.key.value.trim();
+    cfg.model = el.model.value.trim() || DEFAULTS.model;
+    saveCfg();
+    el.box.hidden = true;
+    addMsg('bot', '设置已保存（仅存于本机）。现在可以直接提问了。');
+  });
+
+  // 侧边栏打开时聚焦输入框，并把面板滚到底部
+  var trigger = document.getElementById('sidebar-trigger');
+  if (trigger) {
+    trigger.addEventListener('click', function () {
+      setTimeout(function () {
+        scrollBottom();
+        if (window.innerWidth > 820) { try { el.input.focus(); } catch (e) {} }
+      }, 520);
+    });
+  }
+
+  // 移动端软键盘：聚焦时保证输入区可见
+  el.input.addEventListener('focus', function () {
+    setTimeout(function () {
+      if (el.panel && el.panel.scrollIntoView) {
+        el.panel.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      }
+    }, 300);
+  });
+
+  fillForm();
+})();
+
 </script>
 </body>
 </html>
