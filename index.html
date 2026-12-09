@@ -705,11 +705,11 @@ body.fullscreen-exit .video-overlay { z-index: 9999; }
     </div>
 
     <div class="ai-messages" id="ai-messages">
-      <div class="ai-empty" id="ai-empty">问我点什么吧<br>例如：帮我写一句适合发朋友圈的晚安文案</div>
+      <div class="ai-empty" id="ai-empty"></div>
     </div>
 
     <div class="ai-input-row">
-      <textarea id="ai-input" rows="1" placeholder="输入消息，Enter 发送 / Shift+Enter 换行"></textarea>
+      <textarea id="ai-input" rows="1" placeholder=""></textarea>
       <button id="ai-send" type="button">发送</button>
     </div>
   </div>
@@ -1052,7 +1052,7 @@ var rotatingNav = document.getElementById('rotating-nav');
       return '<div class="song-item ' + activeClass + '" data-index="' + idx + '">' +
         '<div><div class="song-item-title">' + song.title + '</div>' +
         '<div class="song-item-artist">' + song.artist + '</div></div>' +
-        '<span>' + (idx === currentIndex ? '🎵' : '') + '</span></div>';
+        '<span>' + (idx === currentIndex ? '' : '') + '</span></div>';
     }).join('');
     document.querySelectorAll('.song-item').forEach(function(item) {
       item.addEventListener('click', function() {
@@ -2097,7 +2097,7 @@ document.addEventListener('fullscreenchange', function() {
     var d = document.createElement('div');
     d.className = 'ai-empty';
     d.id = 'ai-empty';
-    d.innerHTML = '问我点什么吧<br>例如：帮我写一句适合发朋友圈的晚安文案';
+    d.innerHTML = '';
     el.list.appendChild(d);
     el.empty = d;
   });
