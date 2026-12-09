@@ -145,7 +145,7 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
-  background-image: var(--gif-bg, none); background-size: cover; background-position: center; z-index: 5;
+  background-image: url(hh/1.gif); background-size: cover; background-position: center; z-index: 5;
 }
 .rotating-nav .last-circle {
   position: absolute; width: 66%; height: 66%;
@@ -156,7 +156,7 @@ canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 50%;
   box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
-  background-image: var(--gif-bg, none); background-size: cover; background-position: center; z-index: 3;
+  background-image: url(hh/1.gif); background-size: cover; background-position: center; z-index: 3;
 }
 .rotating-nav .mask-ring {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -641,40 +641,7 @@ body.fullscreen-exit .video-overlay { z-index: 9999; }
   .ai-msg { font-size: 12.5px; }
 }
 
-
-/* ==================== 媒体加载优化（新增） ==================== */
-/* 1. 未就绪的图片/视频显示流光骨架，避免大片纯黑空位 */
-img[data-media="img"],
-.video-overlay video[data-media-src] {
-  background-image: linear-gradient(100deg, rgba(255,255,255,0.05) 28%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.05) 72%);
-  background-size: 220% 100%;
-  animation: mediaShimmer 1.5s ease-in-out infinite;
-}
-@keyframes mediaShimmer { 0% { background-position: 130% 0 } 100% { background-position: -30% 0 } }
-img[data-media="img"] { opacity: 0; transition: opacity .55s ease, transform .4s ease, box-shadow .4s ease; }
-img[data-media="img"].media-loaded { opacity: 1; animation: none; background-image: none; }
-/* 2. 加载失败：虚线占位，点击可重试，不再留破图 */
-img.media-failed, video.media-failed {
-  animation: none !important;
-  opacity: 1 !important;
-  background: repeating-linear-gradient(45deg, #2b2b3d 0 14px, #1f1f2c 14px 28px) !important;
-  border: 1px dashed rgba(255,255,255,0.35);
-  cursor: pointer;
-}
-/* 3. 视频未就绪时的兜底底色 */
-.video-overlay video { background-color: #14141f; }
-/* 4. 弱网/省流时给视频栏一个可见提示 */
-.media-tip {
-  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
-  z-index: 10500; padding: 8px 16px; border-radius: 20px;
-  background: rgba(20,20,34,0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  color: rgba(255,255,255,0.9); font-size: 13px; letter-spacing: .5px;
-  border: 1px solid rgba(255,255,255,0.14); opacity: 0; pointer-events: none;
-  transition: opacity .35s ease;
-}
-.media-tip.show { opacity: 1; }
 </style>
-
 </head>
 <body>
 
@@ -689,37 +656,37 @@ img.media-failed, video.media-failed {
       <ul class="card-list">
         <li>
           <div class="card" data-action="gallery">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="图片">
+            <img src="hh/1.gif" alt="图片">
             <span>图片</span>
           </div>
         </li>
         <li>
           <div class="card" data-action="video">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="视频">
+            <img src="hh/1.gif" alt="视频">
             <span>视频</span>
           </div>
         </li>
         <li>
           <div class="card" data-action="test">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="视频">
+            <img src="hh/1.gif" alt="视频">
             <span>食谱</span>
           </div>
         </li>
         <li>
           <div class="card" data-action="design">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="设计">
+            <img src="hh/1.gif" alt="设计">
             <span></span>
           </div>
         </li>
         <li>
           <div class="card" data-action="music">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="音乐">
+            <img src="hh/1.gif" alt="音乐">
             <span>音乐</span>
           </div>
         </li>
         <li>
           <div class="card" data-action="code">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="hh/1.gif" data-media="gifcard" alt="代码">
+            <img src="hh/1.gif" alt="代码">
             <span></span>
           </div>
         </li>
@@ -786,34 +753,34 @@ img.media-failed, video.media-failed {
 <div class="gallery-overlay" id="gallery-overlay">
   <div class="gallery-grid">
     <div class="g-col" id="g-col-1">
-      <img src="./img/01.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img/02.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img0/03.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img0/04.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
+      <img src="./img/01.jpg" alt="Photo">
+      <img src="./img/02.jpg" alt="Photo">
+      <img src="./img0/03.jpg" alt="Photo">
+      <img src="./img0/04.jpg" alt="Photo">
     </div>
     <div class="g-col" id="g-col-2">
-      <img src="./img0/05.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img2/06.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img2/07.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img5/08.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
+      <img src="./img0/05.jpg" alt="Photo">
+      <img src="./img2/06.jpg" alt="Photo">
+      <img src="./img2/07.jpg" alt="Photo">
+      <img src="./img5/08.jpg" alt="Photo">
     </div>
     <div class="g-col" id="g-col-3">
-      <img src="./img5/09.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img6/10.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img3/12.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img3/13.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
+      <img src="./img5/09.jpg" alt="Photo">
+      <img src="./img6/10.jpg" alt="Photo">
+      <img src="./img3/12.jpg" alt="Photo">
+      <img src="./img3/13.jpg" alt="Photo">
     </div>
     <div class="g-col" id="g-col-4">
-      <img src="./img3/14.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img3/15.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img4/16.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img4/17.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
+      <img src="./img3/14.jpg" alt="Photo">
+      <img src="./img3/15.jpg" alt="Photo">
+      <img src="./img4/16.jpg" alt="Photo">
+      <img src="./img4/17.jpg" alt="Photo">
     </div>
     <div class="g-col" id="g-col-5">
-      <img src="./img3/11.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img7/18.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img7/19.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
-      <img src="./img7/20.jpg" loading="lazy" decoding="async" data-media="img" alt="Photo">
+      <img src="./img3/11.jpg" alt="Photo">
+      <img src="./img7/18.jpg" alt="Photo">
+      <img src="./img7/19.jpg" alt="Photo">
+      <img src="./img7/20.jpg" alt="Photo">
     </div>
   </div>
 </div>
@@ -822,29 +789,29 @@ img.media-failed, video.media-failed {
 <div class="video-overlay" id="video-overlay">
   <div class="video-grid">
     <div class="v-col" id="v-col-1">
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
     </div>
     <div class="v-col" id="v-col-2">
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
     </div>
     <div class="v-col" id="v-col-3">
-      <video muted loop playsinline preload="none" data-media-src="./hhh/2.mp4"></video>
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
+      <video muted loop playsinline autoplay preload="auto" src="./hhh/2.mp4"></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
     </div>
     <div class="v-col" id="v-col-4">
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
     </div>
     <div class="v-col" id="v-col-5">
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
-      <video muted loop playsinline preload="none"></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
+      <video muted loop playsinline autoplay preload="auto" src=""></video>
     </div>
   </div>
 </div>
@@ -852,14 +819,14 @@ img.media-failed, video.media-failed {
 <!-- ============ 音乐播放器浮层 ============ -->
 <div class="music-player-float" id="music-player-float">
   <div class="player-wrapper">
-    <img id="bgImage" class="background-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="https://picsum.photos/id/1043/600/1000" data-fallback="svgbg" alt="背景">
+    <img id="bgImage" class="background-image" src="https://picsum.photos/id/1043/600/1000" alt="背景" crossorigin="anonymous">
     <div class="glass-card">
       <div class="time-display">
         <span class="current-time" id="liveTime">--:--</span>
         <span class="date-badge" id="liveDate">----.--.--</span>
       </div>
       <div class="cover-section">
-        <img id="coverImage" class="cover-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-defer-src="https://picsum.photos/id/237/300/300" data-fallback="svgcover" alt="封面">
+        <img id="coverImage" class="cover-art" src="https://picsum.photos/id/237/300/300" alt="封面" crossorigin="anonymous">
       </div>
       <div class="song-info">
         <div class="song-title" id="songTitle">加载中</div>
@@ -902,13 +869,13 @@ img.media-failed, video.media-failed {
 
 <!-- 灯箱 -->
 <div class="lightbox-overlay" id="lightbox-overlay">
-  <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="放大图片" data-no-auto="1" style="display:none;" draggable="false">
+  <img id="lightbox-img" src="" alt="放大图片" style="display:none;" draggable="false">
   <video id="lightbox-video" controls style="display:none;" draggable="false"></video>
   <button class="lightbox-zoom-btn" id="lightbox-zoom-btn" title="放大/缩小">🔍</button>
 </div>
 
 <!-- 视频音频（用于暂停/播放控制） -->
-<audio id="video-audio-bg" preload="none"></audio>
+<audio id="video-audio-bg" preload="auto"></audio>
 
 <script>
 // ============ 开屏动画（独立兜底：即使下方主脚本有报错，开屏也一定会消失）============
@@ -1376,12 +1343,10 @@ var rotatingNav = document.getElementById('rotating-nav');
     var zBtn = document.getElementById('lightbox-zoom-btn');
     if (zBtn) zBtn.classList.remove('visible');
     setTimeout(function() { lightboxImg.src = ''; }, 300);
-    // 灯箱关闭后仅当视频栏仍处于打开状态才恢复自动播放（避免后台偷跑带宽）
-    if (document.getElementById('video-overlay').classList.contains('active')) {
-      document.querySelectorAll('.video-overlay video').forEach(function(v) {
-        if (v.getAttribute('src')) v.play().catch(function(){});
-      });
-    }
+    // 灯箱关闭后恢复视频栏中所有视频的自动播放
+    document.querySelectorAll('.video-overlay video').forEach(function(v) {
+      v.play().catch(function(){});
+    });
   }
 
   // 视频点击打开灯箱
@@ -2267,196 +2232,5 @@ document.addEventListener('fullscreenchange', function() {
 })();
 
 </script>
-
-<script>
-/* ============ 媒体加载优化（新增）：首屏后延迟注入 / 失败自动重试 / 视频按需拉流 / 断网恢复 ============ */
-(function () {
-  var FALLBACK = { svgcover: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%237c3aed'/%3E%3Cstop%20offset='1'%20stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='300'%20height='300'%20fill='url(%23g)'/%3E%3Ctext%20x='150'%20y='165'%20font-size='84'%20text-anchor='middle'%20fill='rgba(255,255,255,0.9)'%20font-family='sans-serif'%3E%25E2%2599%25AA%3C/text%3E%3C/svg%3E", svgbg: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='1000'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23312e81'/%3E%3Cstop%20offset='1'%20stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='600'%20height='1000'%20fill='url(%23g)'/%3E%3Ctext%20x='300'%20y='550'%20font-size='168'%20text-anchor='middle'%20fill='rgba(255,255,255,0.9)'%20font-family='sans-serif'%3E%25E2%259C%25A8%3C/text%3E%3C/svg%3E" };
-  var RETRY_MAX = 2;
-
-  function cnt(el) { return parseInt(el.dataset.mretry || '0', 10); }
-  function loadInto(el, url) { el.dataset.originSrc = url; el.removeAttribute('data-defer-src'); el.src = url; }
-  function reload(el) {
-    var base = el.dataset.originSrc || '';
-    if (!base || base.indexOf('data:') === 0) { if (base) el.src = base; return; }
-    el.src = base.split('?')[0].split('#')[0] + '?retry=' + (cnt(el) + 1);
-  }
-  function giveUp(el) {
-    var fb = FALLBACK[el.dataset.fallback || ''];
-    el.classList.remove('media-loaded');
-    if (fb) { el.src = fb; el.classList.add('media-fb'); el.title = '\u5c01\u9762\u52a0\u8f7d\u5931\u8d25\uff0c\u70b9\u51fb\u91cd\u8bd5'; }
-    else { el.classList.add('media-failed'); el.title = '\u52a0\u8f7d\u5931\u8d25\uff0c\u70b9\u51fb\u91cd\u8bd5'; }
-  }
-  function bind(el) {
-    if (el.dataset.mbound) return;
-    el.dataset.mbound = '1';
-    el.addEventListener('load', function () {
-      var s = el.getAttribute('src') || '';
-      if (s.indexOf('data:image/svg') === 0 || s.indexOf('data:image/gif') === 0) return;
-      el.classList.add('media-loaded'); el.classList.remove('media-failed', 'media-fb'); el.title = '';
-    });
-    el.addEventListener('error', function () {
-      if (cnt(el) >= RETRY_MAX) { giveUp(el); return; }
-      el.dataset.mretry = String(cnt(el) + 1);
-      setTimeout(reload, 400 * cnt(el) + 200, el);
-    });
-    el.addEventListener('click', function () {
-      if (el.classList.contains('media-failed') || el.classList.contains('media-fb')) {
-        el.dataset.mretry = '0'; el.classList.remove('media-failed', 'media-fb'); reload(el);
-      }
-    });
-    /* 图片可能已被缓存，load 事件早于绑定，这里补一次检测，避免永久透明 */
-    if (el.complete && el.naturalWidth > 0) el.classList.add('media-loaded');
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('img:not([data-no-auto])'), bind);
-
-  /* 播放器会直接给封面赋值，这里同步一次原地址，让重试与兜底继续生效 */
-  var cover = document.getElementById('coverImage');
-  if (cover && window.MutationObserver) {
-    new MutationObserver(function () {
-      var s = cover.getAttribute('src') || '';
-      if (!s || s.indexOf('data:') === 0 || s === cover.dataset.originSrc) return;
-      cover.dataset.originSrc = s; cover.dataset.mretry = '0'; cover.dataset.fallback = 'svgcover';
-    }).observe(cover, { attributes: true, attributeFilter: ['src'] });
-  }
-
-  /* ---------- 1. 首屏之后再下载装饰GIF与远程封面，避免和正文抢带宽 ---------- */
-  var injected = false;
-  function injectDeferred() {
-    if (injected) return; injected = true;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-defer-src]'), function (el) {
-      bind(el); loadInto(el, el.getAttribute('data-defer-src'));
-    });
-    if (!document.documentElement.style.getPropertyValue('--gif-bg')) {
-      document.documentElement.style.setProperty('--gif-bg', 'url("hh/1.gif")');
-    }
-    setTimeout(function () {
-      Array.prototype.forEach.call(document.querySelectorAll('img[data-media="img"]'), function (el) {
-        if (el.complete && el.naturalWidth > 0) el.classList.add('media-loaded');
-      });
-    }, 900);
-  }
-  document.addEventListener('click', function () { setTimeout(injectDeferred, 60); }, true);
-  window.addEventListener('load', function () { setTimeout(injectDeferred, 250); });
-  setTimeout(injectDeferred, 1200);
-
-  /* ---------- 2. 视频栏：打开才拉流，关闭立刻释放 ---------- */
-  var vOverlay = document.getElementById('video-overlay');
-  var io = null;
-  function mountVideo(v) {
-    var s = v.dataset.mediaSrc;
-    if (!s) { if (v.getAttribute('src')) v.play().catch(function(){}); return; }
-    if (!v.getAttribute('src')) { v.src = s; v.load(); }
-    v.classList.remove('media-failed');
-    if (v.readyState >= 2) v.play().catch(function(){});
-    else v.addEventListener('canplay', function () { v.play().catch(function(){}); }, { once: true });
-  }
-  if (window.IntersectionObserver && vOverlay) {
-    io = new IntersectionObserver(function (entries) {
-      if (!vOverlay.classList.contains('active')) return;
-      entries.forEach(function (en) {
-        if (en.isIntersecting) mountVideo(en.target);
-        else { try { en.target.pause(); } catch (e) {} }
-      });
-    }, { rootMargin: '260px', threshold: 0.01 });
-  }
-  function activateVideos() {
-    if (!vOverlay) return;
-    var arr = Array.prototype.slice.call(document.querySelectorAll('.video-overlay video'));
-    if (!arr.length) return;
-    if (io) arr.forEach(function (v) { io.observe(v); });
-    mountVideo(arr[0]);
-    if (!io) arr.slice(1, 6).forEach(function (v, i) {
-      setTimeout(function () { if (vOverlay.classList.contains('active')) mountVideo(v); }, 400 + i * 350);
-    });
-  }
-  function releaseVideos() {
-    Array.prototype.forEach.call(document.querySelectorAll('.video-overlay video'), function (v) {
-      if (io) io.unobserve(v);
-      try { v.pause(); } catch (e) {}
-      if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
-    });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.video-overlay video'), function (v) {
-    v.addEventListener('error', function () { if (v.getAttribute('src')) v.classList.add('media-failed'); });
-    /* 捕获阶段先补挂视频源，保证点开灯箱时有画面 */
-    v.addEventListener('click', function () { mountVideo(v); }, true);
-  });
-  window.addEventListener('pagehide', releaseVideos);
-  if (vOverlay && window.MutationObserver) {
-    new MutationObserver(function () {
-      if (vOverlay.classList.contains('active')) activateVideos(); else releaseVideos();
-    }).observe(vOverlay, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  /* ---------- 2.5 照片栏：收起时真正卸载图片，打开并滚到画面才下载 ---------- */
-  var gOverlay = document.getElementById('gallery-overlay');
-  var gio = null;
-  function mountImg(el) {
-    var s = el.dataset.gallerySrc;
-    if (!s || el.getAttribute('src')) return;
-    el.src = s;
-    if (el.complete && el.naturalWidth > 0) el.classList.add('media-loaded');
-  }
-  if (gOverlay && window.IntersectionObserver) {
-    gio = new IntersectionObserver(function (entries) {
-      if (!gOverlay.classList.contains('active')) return;
-      entries.forEach(function (en) { if (en.isIntersecting) mountImg(en.target); });
-    }, { root: gOverlay, rootMargin: '320px', threshold: 0.01 });
-  }
-  function mountGallery() {
-    var arr = Array.prototype.slice.call(document.querySelectorAll('#gallery-overlay img[data-media="img"]'));
-    if (gio) arr.forEach(function (el) { gio.observe(el); });
-    /* 首屏可见的那几张立刻挂载，其余滚到再载；不支持 IO 的浏览器直接全载 */
-    arr.slice(0, gio ? 6 : arr.length).forEach(function (el) { mountImg(el); });
-  }
-  function unmountGallery() {
-    Array.prototype.forEach.call(document.querySelectorAll('#gallery-overlay img[data-media="img"]'), function (el) {
-      if (gio) gio.unobserve(el);
-      var cur = el.getAttribute('src');
-      if (cur && cur.indexOf('data:') !== 0) el.dataset.gallerySrc = cur.split('?')[0];
-      if (cur) { el.removeAttribute('src'); el.classList.remove('media-loaded'); }
-    });
-  }
-  if (gOverlay) {
-    /* 点到还没挂载的图时，捕获阶段先补挂，保证灯箱一定能出画面 */
-    gOverlay.addEventListener('click', function (e) {
-      var t = e.target;
-      if (t && t.tagName === 'IMG' && t.dataset && t.dataset.media === 'img') mountImg(t);
-    }, true);
-    /* 进场先把图片卸下，首屏只下载真正需要的资源 */
-    Array.prototype.forEach.call(gOverlay.querySelectorAll('img[data-media="img"]'), function (el) {
-      if (el.getAttribute('src')) el.dataset.gallerySrc = el.getAttribute('src');
-      el.removeAttribute('src');
-    });
-    if (window.MutationObserver) {
-      new MutationObserver(function () {
-        if (gOverlay.classList.contains('active')) mountGallery(); else unmountGallery();
-      }).observe(gOverlay, { attributes: true, attributeFilter: ['class'] });
-    }
-    window.addEventListener('pagehide', unmountGallery);
-  }
-
-  /* ---------- 3. 断网恢复后自动补载；轻提示 ---------- */
-  var tipEl = null, tipTimer = null;
-  function tip(msg) {
-    if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'media-tip'; document.body.appendChild(tipEl); }
-    tipEl.textContent = msg; tipEl.classList.add('show');
-    clearTimeout(tipTimer); tipTimer = setTimeout(function () { tipEl.classList.remove('show'); }, 2600);
-  }
-  window.addEventListener('offline', function () { tip('\u7f51\u7edc\u5df2\u65ad\u5f00\uff0c\u6062\u590d\u540e\u4f1a\u81ea\u52a8\u91cd\u65b0\u52a0\u8f7d'); });
-  window.addEventListener('online', function () {
-    tip('\u7f51\u7edc\u5df2\u6062\u590d\uff0c\u6b63\u5728\u8865\u8f7d\u5931\u8d25\u7684\u56fe\u7247');
-    Array.prototype.forEach.call(document.querySelectorAll('img.media-failed, img.media-fb'), function (el) {
-      el.dataset.mretry = '0'; el.classList.remove('media-failed', 'media-fb'); reload(el);
-    });
-    if (gOverlay && gOverlay.classList.contains('active')) mountGallery();
-    if (vOverlay && vOverlay.classList.contains('active')) activateVideos();
-  });
-  var conn = navigator.connection || {};
-  if (conn.saveData) tip('\u5df2\u5f00\u542f\u7701\u6d41\u6a21\u5f0f\uff0c\u89c6\u9891\u6eda\u52a8\u5230\u753b\u9762\u624d\u52a0\u8f7d');
-})();
-</script>
-
 </body>
 </html>
